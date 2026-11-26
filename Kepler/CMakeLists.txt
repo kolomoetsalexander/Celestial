@@ -2,9 +2,13 @@ cmake_minimum_required(VERSION 3.15)
 
 project(Kepler)
 
-add_subdirectory(
-    ../third_party/eigen
-    ${CMAKE_BINARY_DIR}/eigen
+#чтобы тесты библиотеки Eigen не пересекались с тестами HarmoniaMundi
+
+add_library(Eigen3::Eigen INTERFACE IMPORTED GLOBAL)
+
+set_target_properties(Eigen3::Eigen PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES
+    "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/eigen"
 )
 
 add_subdirectory(HarmoniaMundi)
