@@ -1,13 +1,9 @@
-"""Launch the HarmoniaMundi orbital visualizer."""
-
 import os
 import sys
 
-# pyvistaqt uses QtPy: select the same binding as our own PyQt6 widgets.
 os.environ["QT_API"] = "pyqt6"
 
 from PyQt6.QtWidgets import QApplication
-
 from orbit import OrbitParameters, calculate_orbit
 from window import MainWindow
 

@@ -1,5 +1,3 @@
-"""Qt application window and frame-rate-independent animation controller."""
-
 import time
 
 from PyQt6.QtCore import Qt, QTimer
@@ -88,7 +86,7 @@ class MainWindow(QMainWindow):
         """)
 
         self.timer = QTimer(self)
-        self.timer.setInterval(16)   # aim for ~60 Hz; actual FPS depends on VTK/driver
+        self.timer.setInterval(16)
         self.timer.timeout.connect(self.tick)
         QTimer.singleShot(0, self.show_frame)
 

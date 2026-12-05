@@ -1,5 +1,3 @@
-"""Native 3D view: a textured Earth, orbital path and moving satellite."""
-
 import pyvista as pv
 from pyvista import examples
 from pyvistaqt import QtInteractor
@@ -9,8 +7,6 @@ from orbit import EARTH_RADIUS_KM, OrbitData
 
 
 class OrbitScene(QWidget):
-    """Keep the static geometry on the GPU; only move the satellite actor."""
-
     def __init__(self, orbit: OrbitData, parent=None):
         super().__init__(parent)
 
@@ -21,7 +17,6 @@ class OrbitScene(QWidget):
         layout.addWidget(self.plotter.interactor)
         self.plotter.set_background("#07101d")
 
-        # PyVista 0.49+ provides load_planet; older releases use load_earth.
         if hasattr(examples.planets, "load_planet"):
             earth = examples.planets.load_planet(
                 radius=EARTH_RADIUS_KM, lat_resolution=72, lon_resolution=144
@@ -47,8 +42,6 @@ class OrbitScene(QWidget):
             lighting=False,
         )
 
-        # The marker is deliberately exaggerated: a real satellite is tiny
-        # compared with Earth and would not be visible on this scale.
         marker = pv.Sphere(radius=150.0, theta_resolution=20, phi_resolution=20)
         self.satellite = self.plotter.add_mesh(
             marker, color="#ffd16b", smooth_shading=True,
@@ -64,7 +57,6 @@ class OrbitScene(QWidget):
         self.plotter.reset_camera_clipping_range()
 
     def move_satellite(self, position_km) -> None:
-        """Move one VTK actor; do not rebuild the Earth or orbit."""
         self.satellite.SetPosition(*map(float, position_km))
         self.plotter.render()
 

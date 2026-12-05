@@ -1,5 +1,3 @@
-"""Keplerian orbit sampling through the HarmoniaMundi C++ extension."""
-
 from dataclasses import dataclass
 import math
 
@@ -7,15 +5,13 @@ import numpy as np
 import HarmoniaMundi as hm
 
 
-MU_EARTH = 3.986004418e14       # m^3 / s^2
-EARTH_RADIUS_KM = 6371.0        # km
+MU_EARTH = 3.986004418e14 
+EARTH_RADIUS_KM = 6371.0
 ORBIT_SAMPLES = 720
 
 
 @dataclass(frozen=True)
 class OrbitParameters:
-    """Elliptic Keplerian elements. Lengths in metres; angles in radians."""
-
     semi_major_axis: float = 12_000_000.0
     eccentricity: float = 0.25
     inclination: float = 0.65
@@ -26,8 +22,6 @@ class OrbitParameters:
 
 @dataclass(frozen=True)
 class OrbitData:
-    """One orbital period sampled at equally spaced times, in km and seconds."""
-
     times_s: np.ndarray
     positions_km: np.ndarray
     radius_km: np.ndarray

@@ -17,8 +17,7 @@ class OrbitCharts(QWidget):
         layout.setSpacing(12)
 
         time_min = orbit.times_s / 60.0
-        self.radius_plot, self.radius_cursor = self._make_plot(
-            "Distance to Earth center", "Radius", "km", time_min,
+        self.radius_plot, self.radius_cursor = self._make_plot("Distance to Earth center", "Radius", "km", time_min,
             orbit.radius_km, "#61e5e9",
         )
         self.speed_plot, self.speed_cursor = self._make_plot(
